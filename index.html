@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Computer Science SL - Advanced Short Answer Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #5f2c82 0%, #49a09d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #5f2c82;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .difficulty-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            background: #f4ecf7;
+            padding: 20px;
+            border-left: 4px solid #5f2c82;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .command-word {
+            display: inline-block;
+            background: #5f2c82;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            float: right;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(95, 44, 130, 0.2);
+            border-color: #5f2c82;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #5f2c82;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .context-box {
+            background: #f8f9fa;
+            border-left: 3px solid #49a09d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .code-block .keyword {
+            color: #3498db;
+        }
+
+        .code-block .string {
+            color: #2ecc71;
+        }
+
+        .code-block .number {
+            color: #e67e22;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #5f2c82;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .guidance {
+            background: #fff9e6;
+            border-left: 3px solid #f39c12;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .guidance strong {
+            color: #d68910;
+        }
+
+        .challenge-note {
+            background: #ffe5e5;
+            border-left: 3px solid #e74c3c;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .challenge-note strong {
+            color: #c0392b;
+        }
+
+        .show-answer-btn {
+            background: #5f2c82;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: #7d3cad;
+            transform: translateY(-2px);
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            border-radius: 8px;
+        }
+
+        .model-answer.show {
+            display: block;
+        }
+
+        .model-answer-header {
+            font-weight: bold;
+            color: #1e7e34;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .key-points {
+            background: #fff3cd;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .key-points strong {
+            color: #856404;
+        }
+
+        .save-indicator {
+            display: none;
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .save-indicator.show {
+            display: inline;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .export-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .export-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .export-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .diagram-box {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IB Computer Science SL - Advanced Practice</h1>
+        <p class="subtitle">Challenging Short Answer Questions for Strong Students</p>
+        <div style="text-align: center;">
+            <span class="difficulty-badge">⚠️ ADVANCED LEVEL</span>
+        </div>
+
+        <div class="intro">
+            <strong>Instructions:</strong> These questions require deeper analysis and synthesis. 
+            Many involve multiple concepts or require you to evaluate tradeoffs. 
+            Answers may need 2-4 sentences with clear reasoning. Pay close attention to scenarios.
+            Your answers are automatically saved.
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EVALUATE</span>
+                A company is choosing between SSD and HDD storage for a database server that handles 
+                frequent random read/write operations with high concurrency. Evaluate the implications 
+                of choosing SSD over HDD, considering performance, cost, and longevity.
+            </div>
+            <div class="challenge-note">
+                <strong>Challenge:</strong> "Evaluate" requires balanced judgment. Discuss advantages, 
+                disadvantages, and a reasoned conclusion. Consider the specific use case.
+            </div>
+            <textarea id="answer-1" placeholder="Type your answer here..." oninput="autoSave(1)"></textarea>
+            <div class="char-count" id="count-1">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(1)">Show Model Answer</button>
+                <span class="save-indicator" id="save-1">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-1">
+                <div class="model-answer-header">Model Answer:</div>
+                SSDs offer significantly better performance for this use case because they have much 
+                faster random access times (no mechanical seek time) and can handle high concurrent 
+                operations more efficiently, making them ideal for database servers with frequent 
+                random reads/writes. However, SSDs cost more per gigabyte and have limited write 
+                cycles that could be problematic with constant database updates, though modern SSDs 
+                with wear-leveling typically outlast their useful life in practice. Given the specific 
+                requirement for "frequent random operations with high concurrency," the performance 
+                benefits of SSD justify the higher cost, as database performance bottlenecks would 
+                likely cost more in lost productivity than the storage premium.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Performance advantage: faster random access, better concurrency (2 marks)</li>
+                        <li>Cost consideration: higher per GB (1 mark)</li>
+                        <li>Longevity/durability: write cycles but modern wear-leveling (1 mark)</li>
+                        <li>Justified conclusion based on the specific use case (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Consider a multi-level cache hierarchy (L1, L2, L3). Explain why this hierarchy 
+                exists rather than just having one large fast cache, addressing both technical 
+                constraints and performance optimization.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Think about the relationship between cache size, speed, 
+                and cost. Why can't L1 be huge? What does each level optimize for?
+            </div>
+            <textarea id="answer-2" placeholder="Type your answer here..." oninput="autoSave(2)"></textarea>
+            <div class="char-count" id="count-2">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(2)">Show Model Answer</button>
+                <span class="save-indicator" id="save-2">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-2">
+                <div class="model-answer-header">Model Answer:</div>
+                A cache hierarchy exists because there's a fundamental tradeoff between size, speed, 
+                and cost in memory design. L1 cache is extremely fast (1-2 clock cycles) but must 
+                be very small (typically 32-64 KB) because larger caches have longer signal paths 
+                and access latencies. L2 and L3 caches are progressively larger but slower, creating 
+                a gradient where the CPU checks L1 first, then L2, then L3, balancing the need for 
+                capacity (to reduce main memory access) with speed (to minimize latency for frequently 
+                accessed data). This hierarchy is more cost-effective and performant than trying to 
+                build a single large cache at L1 speeds, which would be prohibitively expensive and 
+                physically impossible due to the speed-of-light constraints on signal propagation.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Size-speed tradeoff explained (1 mark)</li>
+                        <li>L1 speed requirements limit size / physical constraints (1 mark)</li>
+                        <li>Progressive hierarchy balances latency and capacity (1 mark)</li>
+                        <li>Cost-effectiveness / impossibility of large fast cache (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">ANALYSE</span>
+                The following SQL query is running slowly on a large database:
+            </div>
+            <div class="code-block">
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Orders <span class="keyword">WHERE</span> <span class="keyword">YEAR</span>(OrderDate) = <span class="number">2023</span>;
+            </div>
+            <div class="question-text">
+                Analyse why this query performs poorly and suggest an improved version with justification.
+            </div>
+            <div class="challenge-note">
+                <strong>Challenge:</strong> Consider how databases use indexes and why function 
+                calls on columns prevent their use.
+            </div>
+            <textarea id="answer-3" placeholder="Type your answer here..." oninput="autoSave(3)"></textarea>
+            <div class="char-count" id="count-3">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(3)">Show Model Answer</button>
+                <span class="save-indicator" id="save-3">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-3">
+                <div class="model-answer-header">Model Answer:</div>
+                This query performs poorly because applying the YEAR() function to OrderDate prevents 
+                the database from using any index on the OrderDate column - the function must be 
+                calculated for every single row before comparison, forcing a full table scan. A better 
+                approach is: <code>SELECT * FROM Orders WHERE OrderDate >= '2023-01-01' AND OrderDate < '2024-01-01';</code> 
+                This version uses direct date comparison without functions, allowing the database to 
+                utilize the OrderDate index (if one exists) to quickly find matching rows without 
+                scanning the entire table. The performance difference on large tables can be dramatic - 
+                the optimized version might execute in milliseconds versus seconds or minutes for the 
+                original.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies that function prevents index use (2 marks)</li>
+                        <li>Explains forced full table scan (1 mark)</li>
+                        <li>Provides correct improved query using date ranges (1 mark)</li>
+                        <li>Justifies why improved version is faster (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">DISCUSS</span>
+                In a pre-emptive multitasking operating system, discuss the potential consequences 
+                of setting the time quantum (time slice) too short versus too long for process scheduling.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Discuss" means consider different aspects. What happens 
+                at extremes? What's being optimized?
+            </div>
+            <textarea id="answer-4" placeholder="Type your answer here..." oninput="autoSave(4)"></textarea>
+            <div class="char-count" id="count-4">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(4)">Show Model Answer</button>
+                <span class="save-indicator" id="save-4">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-4">
+                <div class="model-answer-header">Model Answer:</div>
+                If the time quantum is too short, the system will spend excessive time on context 
+                switching - saving and restoring process states - rather than doing actual work, 
+                leading to high overhead and poor throughput despite good responsiveness. Conversely, 
+                if the time quantum is too long, the system behaves more like first-come-first-served 
+                scheduling, where long-running processes monopolize the CPU and short interactive 
+                tasks experience poor response times, making the system feel sluggish to users. 
+                The optimal time quantum balances these concerns: long enough to amortize context 
+                switch costs (typically 10-100ms), but short enough that interactive processes get 
+                frequent CPU access for responsive user experience.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Too short: excessive context switching overhead (1 mark)</li>
+                        <li>Too short: poor throughput despite responsiveness (1 mark)</li>
+                        <li>Too long: poor responsiveness / behaves like FCFS (1 mark)</li>
+                        <li>Understanding of tradeoff / balance needed (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">JUSTIFY</span>
+                A database designer decides to denormalize a highly normalized database for a 
+                reporting system that runs complex analytical queries. Justify this decision by 
+                explaining what denormalization means and when it's appropriate despite violating 
+                normal form principles.
+            </div>
+            <div class="challenge-note">
+                <strong>Challenge:</strong> You must explain the concept, acknowledge the tradeoffs, 
+                and justify when breaking the "rules" makes sense.
+            </div>
+            <textarea id="answer-5" placeholder="Type your answer here..." oninput="autoSave(5)"></textarea>
+            <div class="char-count" id="count-5">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(5)">Show Model Answer</button>
+                <span class="save-indicator" id="save-5">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-5">
+                <div class="model-answer-header">Model Answer:</div>
+                Denormalization means deliberately introducing redundancy by combining tables or 
+                duplicating data to improve read performance, essentially reversing normalization. 
+                For a reporting system running complex analytical queries, this is justified because 
+                these queries typically require joining many normalized tables, which is computationally 
+                expensive - denormalization pre-joins this data, dramatically speeding up read operations 
+                at the cost of some redundancy. The tradeoff is acceptable here because analytical/reporting 
+                systems are read-heavy with infrequent updates, so the downsides of redundancy (update 
+                anomalies, storage overhead) are minimal compared to the query performance gains. This 
+                differs from transactional systems where frequent updates make normalization essential 
+                to maintain data integrity.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Defines denormalization clearly (1 mark)</li>
+                        <li>Explains performance benefit: avoiding expensive joins (1 mark)</li>
+                        <li>Acknowledges costs: redundancy, update anomalies (1 mark)</li>
+                        <li>Justifies based on read-heavy analytical workload (1 mark)</li>
+                        <li>Shows understanding of context-dependent design (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Modern CPUs use branch prediction to improve performance. Explain what branch 
+                prediction is, why it's necessary, and the consequence when a prediction is wrong.
+            </div>
+            <div class="context-box">
+                <strong>Context:</strong> Consider pipelined instruction execution and conditional 
+                statements in programs (if/else, loops).
+            </div>
+            <textarea id="answer-6" placeholder="Type your answer here..." oninput="autoSave(6)"></textarea>
+            <div class="char-count" id="count-6">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(6)">Show Model Answer</button>
+                <span class="save-indicator" id="save-6">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-6">
+                <div class="model-answer-header">Model Answer:</div>
+                Branch prediction is when the CPU guesses which direction a conditional branch 
+                (if statement, loop) will take before the condition is actually evaluated, allowing 
+                the pipeline to continue filling with instructions from the predicted path. This is 
+                necessary because modern pipelined CPUs execute multiple instructions simultaneously, 
+                but branches create uncertainty about which instructions to fetch next - waiting for 
+                the condition to resolve would stall the pipeline, wasting precious clock cycles. 
+                When a prediction is wrong (a misprediction), the CPU must flush all speculatively 
+                executed instructions from the pipeline and start fresh from the correct path, causing 
+                a significant performance penalty of 10-20 clock cycles, which is why optimizing 
+                code for predictable branches can matter.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: predicting branch direction before evaluation (1 mark)</li>
+                        <li>Necessity: pipelining requires continuous instruction flow (1 mark)</li>
+                        <li>Misprediction consequence: pipeline flush (1 mark)</li>
+                        <li>Performance impact of misprediction (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">COMPARE</span>
+                Compare ACID properties in traditional relational databases with eventual consistency 
+                in distributed NoSQL databases. Under what circumstances would each approach be preferable?
+            </div>
+            <div class="challenge-note">
+                <strong>Challenge:</strong> This requires understanding of both database paradigms 
+                and the CAP theorem tradeoffs.
+            </div>
+            <textarea id="answer-7" placeholder="Type your answer here..." oninput="autoSave(7)"></textarea>
+            <div class="char-count" id="count-7">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(7)">Show Model Answer</button>
+                <span class="save-indicator" id="save-7">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-7">
+                <div class="model-answer-header">Model Answer:</div>
+                ACID (Atomicity, Consistency, Isolation, Durability) guarantees that transactions 
+                are processed reliably with strong consistency - all nodes see the same data at the 
+                same time - but this requires coordination that limits scalability and availability. 
+                Eventual consistency in NoSQL accepts that different nodes might temporarily have 
+                different values but will converge to the same state eventually, prioritizing 
+                availability and partition tolerance over immediate consistency. ACID is preferable 
+                for financial systems, inventory management, or any application where inconsistent 
+                reads could cause serious problems (e.g., double-spending, overselling inventory). 
+                Eventual consistency suits social media feeds, caching systems, or analytics where 
+                temporary inconsistency is acceptable and massive scale/availability is critical - 
+                for example, it's fine if different users briefly see different like counts on a post.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>ACID properties and strong consistency explained (1 mark)</li>
+                        <li>Eventual consistency and tradeoffs explained (1 mark)</li>
+                        <li>ACID use case with justification (1 mark)</li>
+                        <li>Eventual consistency use case with justification (1 mark)</li>
+                        <li>Understanding of fundamental tradeoff (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">ANALYSE</span>
+                A program uses recursion to calculate Fibonacci numbers:
+            </div>
+            <div class="code-block">
+<span class="keyword">function</span> fib(n):
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> n
+    <span class="keyword">return</span> fib(n-<span class="number">1</span>) + fib(n-<span class="number">2</span>)
+            </div>
+            <div class="question-text">
+                Analyse the efficiency problem with this implementation and explain why memoization 
+                would dramatically improve performance.
+            </div>
+            <textarea id="answer-8" placeholder="Type your answer here..." oninput="autoSave(8)"></textarea>
+            <div class="char-count" id="count-8">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(8)">Show Model Answer</button>
+                <span class="save-indicator" id="save-8">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-8">
+                <div class="model-answer-header">Model Answer:</div>
+                This implementation has exponential time complexity O(2^n) because it recalculates 
+                the same Fibonacci values repeatedly - for example, fib(5) calls fib(4) and fib(3), 
+                but fib(4) also calls fib(3), so fib(3) is calculated twice, and this redundancy 
+                compounds exponentially as n grows. Memoization dramatically improves performance 
+                by storing previously calculated results in a lookup table (dictionary/array), so 
+                each Fibonacci number is calculated only once and subsequent calls return the cached 
+                value instantly. This reduces time complexity from O(2^n) to O(n), transforming an 
+                algorithm that takes minutes for fib(40) into one that completes in milliseconds.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies exponential complexity / redundant calculations (1 mark)</li>
+                        <li>Explains why: same values calculated multiple times (1 mark)</li>
+                        <li>Memoization concept: caching results (1 mark)</li>
+                        <li>Performance improvement: exponential to linear (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card">
+            <span class="question-number">Question 9</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EVALUATE</span>
+                A company must decide between microservices architecture and monolithic architecture 
+                for a new e-commerce platform. Evaluate both approaches, considering deployment 
+                complexity, scalability, and team coordination.
+            </div>
+            <div class="challenge-note">
+                <strong>Challenge:</strong> No single right answer - must present balanced analysis 
+                and justified recommendation.
+            </div>
+            <textarea id="answer-9" placeholder="Type your answer here..." oninput="autoSave(9)"></textarea>
+            <div class="char-count" id="count-9">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(9)">Show Model Answer</button>
+                <span class="save-indicator" id="save-9">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-9">
+                <div class="model-answer-header">Model Answer:</div>
+                Microservices architecture splits the application into independent services (e.g., 
+                user service, product service, payment service) that communicate via APIs, enabling 
+                independent scaling and deployment but adding significant operational complexity in 
+                managing distributed systems, inter-service communication, and data consistency. 
+                Monolithic architecture keeps everything in one codebase, making deployment simpler 
+                and testing easier but requiring the entire application to scale together even if 
+                only one component needs more resources. For a new e-commerce platform, microservices 
+                would be advantageous if the company has skilled DevOps engineers and anticipates 
+                needing to scale different components independently (e.g., product search vs. checkout), 
+                but a monolithic approach would be more practical for a small team or startup that 
+                needs to iterate quickly without the overhead of managing distributed systems. The 
+                recommendation depends on team size, expertise, and growth expectations.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Microservices advantages: independent scaling, deployment (1 mark)</li>
+                        <li>Microservices disadvantages: complexity, coordination (1 mark)</li>
+                        <li>Monolithic advantages: simplicity, easier development (1 mark)</li>
+                        <li>Monolithic disadvantages: scaling limitations (1 mark)</li>
+                        <li>Context-dependent recommendation with justification (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card">
+            <span class="question-number">Question 10</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Two processes need to access a shared resource. Explain what a race condition is, 
+                provide a concrete example of how it could occur, and outline one method to prevent it.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Think about concurrent execution and non-atomic operations 
+                like incrementing a counter.
+            </div>
+            <textarea id="answer-10" placeholder="Type your answer here..." oninput="autoSave(10)"></textarea>
+            <div class="char-count" id="count-10">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(10)">Show Model Answer</button>
+                <span class="save-indicator" id="save-10">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-10">
+                <div class="model-answer-header">Model Answer:</div>
+                A race condition occurs when the outcome depends on the unpredictable timing of 
+                concurrent processes accessing shared data, leading to inconsistent or incorrect results. 
+                For example, if two processes simultaneously try to increment a shared counter (initial 
+                value 10), both might read 10, increment it to 11, and write back 11 - the final value 
+                is 11 instead of the expected 12 because the read-modify-write sequence isn't atomic. 
+                This can be prevented using mutual exclusion (mutex/locks) where a process must acquire 
+                the lock before accessing the shared resource, ensuring only one process can execute 
+                the critical section at a time, and releasing the lock when done so others can proceed.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: outcome depends on timing of concurrent access (1 mark)</li>
+                        <li>Concrete example with explanation (counter increment) (1 mark)</li>
+                        <li>Shows understanding of why it fails (non-atomic operations) (1 mark)</li>
+                        <li>Prevention method: mutex/locks with brief explanation (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h3>Save Your Work</h3>
+            <p>Your answers are automatically saved. Export options:</p>
+            <button class="export-btn" onclick="exportToText()">📄 Export as Text</button>
+            <button class="export-btn" onclick="printAnswers()">🖨️ Print Answers</button>
+            <button class="export-btn" onclick="clearAllAnswers()">🗑️ Clear All Answers</button>
+        </div>
+
+        <div class="footer">
+            IB Computer Science Standard Level | Advanced Practice - Paper 2 Style
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            for (let i = 1; i <= 10; i++) {
+                const saved = localStorage.getItem(`cs-advanced-answer-${i}`);
+                if (saved) {
+                    document.getElementById(`answer-${i}`).value = saved;
+                    updateCharCount(i);
+                }
+            }
+        };
+
+        function autoSave(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            localStorage.setItem(`cs-advanced-answer-${questionNum}`, answer);
+            updateCharCount(questionNum);
+            const indicator = document.getElementById(`save-${questionNum}`);
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+
+        function updateCharCount(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            const count = answer.length;
+            document.getElementById(`count-${questionNum}`).textContent = 
+                `${count} character${count !== 1 ? 's' : ''}`;
+        }
+
+        function toggleAnswer(questionNum) {
+            const modelAnswer = document.getElementById(`model-${questionNum}`);
+            modelAnswer.classList.toggle('show');
+            const btn = event.target;
+            btn.textContent = modelAnswer.classList.contains('show') ? 
+                'Hide Model Answer' : 'Show Model Answer';
+        }
+
+        function exportToText() {
+            let text = 'IB Computer Science SL - Advanced Practice\n';
+            text += '==========================================\n\n';
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    text += `Question ${i}:\n${answer}\n\n`;
+                }
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ib-cs-advanced-answers.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printAnswers() {
+            let printWindow = window.open('', '', 'width=800,height=600');
+            let content = '<html><head><title>IB CS Advanced Answers</title>';
+            content += '<style>body{font-family:Arial;padding:20px}';
+            content += 'h1{color:#5f2c82}.question{margin-bottom:30px}';
+            content += '.q-num{font-weight:bold;color:#49a09d}</style></head><body>';
+            content += '<h1>IB Computer Science SL - Advanced Practice</h1>';
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    content += `<div class="question"><p class="q-num">Question ${i}:</p>`;
+                    content += `<p>${answer.replace(/\n/g, '<br>')}</p></div>`;
+                }
+            }
+            content += '</body></html>';
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function clearAllAnswers() {
+            if (confirm('Clear all answers? This cannot be undone.')) {
+                for (let i = 1; i <= 10; i++) {
+                    document.getElementById(`answer-${i}`).value = '';
+                    localStorage.removeItem(`cs-advanced-answer-${i}`);
+                    updateCharCount(i);
+                }
+                alert('All answers cleared!');
+            }
+        }
+    </script>
+</body>
+</html>
+
